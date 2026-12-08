@@ -1,0 +1,86 @@
+.i-sec{--paper:#f6f2ea;position:relative;z-index:1;background:var(--paper);padding:0 clamp(20px,6vw,96px);
+  box-shadow:0 -36px 60px -34px rgba(40,32,24,.38),0 -1px 0 rgba(40,32,24,.05)}
+.i-sec::before{content:"";position:absolute;left:0;right:0;top:0;height:140px;pointer-events:none;background:linear-gradient(180deg,rgba(60,46,32,.05),rgba(60,46,32,0))}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* faint charcoal watermark (the artist's own drawing) */
+.i-bg{position:absolute;inset:0;pointer-events:none;overflow:clip}
+.i-bg-sticky{position:sticky;top:0;height:100svh}
+.i-bg img{position:absolute;right:-9vw;top:50%;height:148svh;width:auto;mix-blend-mode:multiply;
+  opacity:calc(var(--bgo,0)*.065);filter:blur(.4px);transform:translate3d(0,calc(-50% - var(--ipar,0)*7svh),0);will-change:opacity,transform}
+
+/* A — rotating multilingual quote */
+.i-quote{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12svh 0 10svh}
+.q-stage{position:relative;width:100%;max-width:1200px}
+.q-text,.q-measure{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(46px,7.2vw,112px);line-height:1.12;color:var(--ink);letter-spacing:-.005em}
+.q-text:lang(ja),.q-measure:lang(ja){font-family:'Dhrovya JP','Yu Mincho','YuMincho','Hiragino Mincho ProN','Noto Serif JP',serif;font-style:normal;letter-spacing:.06em}
+.q-measure{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none}
+.js .q-text{visibility:hidden}
+.q-text.shown{visibility:visible}
+.q-ink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.q-meta{margin:30px 0 0;color:var(--muted);transition:opacity .45s var(--ease),letter-spacing .9s var(--ease)}
+.js .q-meta{opacity:0}
+.q-meta.shown{opacity:1}
+.q-meta b{font-weight:400;color:var(--ink)}
+.i-quote::after{content:"";display:block;width:1px;height:72px;margin-top:9svh;background:linear-gradient(var(--line),rgba(22,21,20,0))}
+
+/* charcoal reveal units (built by script; text stays plain & readable without it) */
+.rv .u{display:inline-block;-webkit-mask:url(../wipe.png) no-repeat;mask:url(../wipe.png) no-repeat;-webkit-mask-size:300% 100%;mask-size:300% 100%;
+  -webkit-mask-position:calc((1 - var(--p,0))*100%) 0;mask-position:calc((1 - var(--p,0))*100%) 0;
+  color:color-mix(in oklab,currentColor calc(50% + var(--p,0)*50%),#a69e91)}
+.rv .u.z{visibility:hidden}
+.rv .u.d{-webkit-mask:none;mask:none;color:inherit}
+.rv .wd{display:inline-block;white-space:nowrap}
+
+.brush{font-family:'Nanum Brush Script','Segoe Script',cursive;font-weight:400;font-style:normal;color:var(--ink);filter:url(#charcoal)}
+
+/* B — heading */
+.i-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,40px);padding:6svh 0 clamp(80px,12svh,140px)}
+.i-sub{grid-column:2/-1;margin:0 0 18px;color:var(--muted)}
+.i-title{grid-column:2/span 10;margin:0;font-size:clamp(64px,10vw,168px);line-height:.86;letter-spacing:.005em}
+
+/* C/D — story */
+.i-story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,40px);row-gap:clamp(80px,15svh,170px);align-items:start}
+.lead{grid-column:2/span 8;margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,3.2vw,48px);line-height:1.24}
+.blk p{margin:0 0 1.15em;font-family:var(--serif);font-weight:500;font-size:clamp(19px,1.42vw,22.5px);line-height:1.78;color:#262321;max-width:33em;text-wrap:pretty}
+.blk p:last-child{margin-bottom:0}
+.b-l{grid-column:2/span 5}
+.b-r{grid-column:7/span 5}
+.mg{color:var(--muted);align-self:start;padding-top:.6em}
+.mg big{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(56px,6vw,96px);line-height:.9;color:rgba(22,21,20,.16);letter-spacing:-.02em;margin-top:10px}
+.mg-l{grid-column:2/span 4}
+.mg-r{grid-column:9/span 3}
+.mg ul{list-style:none;margin:14px 0 0;padding:0;font-family:var(--serif);font-style:italic;font-size:22px;letter-spacing:0;text-transform:none;line-height:1.6;color:#5d5852}
+.moment{margin:0;line-height:.95}
+.m-cur{grid-column:4/span 8;font-size:clamp(64px,8.2vw,136px);text-align:right;white-space:nowrap}
+.m-dis{grid-column:2/span 10;font-size:clamp(44px,5.6vw,92px);line-height:1.02;text-align:center;padding:4svh 0}
+
+/* E — closing */
+.i-close{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(120px,22svh,240px) 0 clamp(90px,16svh,170px)}
+.i-brand{margin:0 0 26px;color:var(--muted);letter-spacing:.5em}
+.i-closing{margin:0;max-width:24em;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,2.4vw,36px);line-height:1.32}
+.i-motto{margin:clamp(44px,7svh,72px) 0 0;font-size:min(8.2vw,140px);line-height:.9;letter-spacing:.01em;white-space:nowrap}
+.i-sig{display:block;width:clamp(220px,22vw,360px);height:auto;aspect-ratio:1110/328;margin:clamp(30px,5svh,56px) 0 0}
+.i-explore{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(40px,7svh,70px);text-decoration:none;padding:10px 0;position:relative}
+.i-explore::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(.18);transform-origin:left;transition:transform .7s var(--ease)}
+.i-explore span{display:inline-block;transition:transform .7s var(--ease)}
+.i-explore:hover::after,.i-explore:focus-visible::after{transform:scaleX(1)}
+.i-explore:hover span,.i-explore:focus-visible span{transform:translateX(6px)}
+.i-explore:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
+
+/* hero → intro page-turn: the hero stays put while the paper slides over it */
+.hero::after{content:"";position:absolute;inset:0;bottom:0;height:auto;background:#e9e3d8;opacity:calc(var(--hp,0)*.55);pointer-events:none;z-index:4}
+
+@media (max-width:900px){
+  .b-l,.b-r,.lead,.mg-l,.mg-r,.m-dis{grid-column:1/-1}
+  .i-sub,.i-title{grid-column:1/-1}
+  .m-cur{grid-column:1/-1;text-align:center}
+  .mg{padding-top:0}
+  .i-story{row-gap:clamp(56px,9svh,90px)}
+}
+@media (max-width:760px){
+  .i-bg img{right:-46vw;height:120svh}
+  .q-stage{min-height:calc(1.12em*2)}
+  .q-text,.q-measure{font-size:clamp(40px,12vw,64px)}
+  .i-quote::after{height:48px}
+}

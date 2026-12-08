@@ -1,0 +1,11 @@
+/* Gallery plan: lit ivory wall, black moulding, off-white mats, charcoal type, frosted glass menu. Artwork carries all colour. */
+:root{--wall:#f1ece3;--mat:#f8f6f0;--ink:#161514;--muted:#6f6a63;--line:rgba(22,21,20,.14);--ease:cubic-bezier(.22,.61,.24,1);--sans:'Jost',system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,serif}
+@property --o{syntax:'<number>';inherits:true;initial-value:1}
+@property --dim{syntax:'<number>';inherits:true;initial-value:1}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.4;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .43 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

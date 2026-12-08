@@ -1,0 +1,74 @@
+.ar{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:clamp(96px,12svh,130px) clamp(12px,2.5vw,40px) clamp(56px,8svh,90px);
+  background:radial-gradient(90% 80% at 50% 45%,#e3e3e2 0%,#d9d9d8 60%,#cfcfce 100%)}
+.ar::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ar-book{position:relative;z-index:1;container-type:inline-size;width:min(1560px,100%,calc((100svh - 160px) * 1.52));aspect-ratio:1.52;display:grid;grid-template-columns:1fr 1fr;
+  opacity:0;transform:translateY(14px);transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
+.ar.in .ar-book{opacity:1;transform:none}
+/* shadow of the magazine on the table: soft overall, darker under the bound spine */
+.ar-book::before{content:"";position:absolute;inset:1% 0.5% -1.2% 0.5%;z-index:-1;border-radius:4px;
+  box-shadow:0 18px 30px -8px rgba(30,30,30,.22),0 3px 6px rgba(30,30,30,.12)}
+.ar-book::after{content:"";position:absolute;left:41%;right:41%;bottom:-3.2%;height:6%;z-index:-1;
+  background:radial-gradient(50% 50% at 50% 30%,rgba(25,25,25,.38),rgba(25,25,25,0) 75%)}
+.ar-page{position:relative;overflow:hidden;background:url(../artist/paper.jpg) 0 0/380px,#fbfbf9;background-blend-mode:multiply}
+/* pages curve gently into the spine */
+.ar-page.l{border-radius:2px 0 0 2px;clip-path:polygon(0 0,100% 1.1%,100% 98.6%,0 100%)}
+.ar-page.r{border-radius:0 2px 2px 0;clip-path:polygon(0 1.1%,100% 0,100% 100%,0 98.6%)}
+.ar-page::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5}
+.ar-page.l::after{background:
+  linear-gradient(90deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 4%,rgba(0,0,0,0) 80%,rgba(70,70,70,.06) 91%,rgba(40,40,40,.16) 98%,rgba(20,20,20,.32) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 85%,rgba(0,0,0,.04))}
+.ar-page.r::after{background:
+  linear-gradient(270deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 4%,rgba(0,0,0,0) 86%,rgba(70,70,70,.05) 94%,rgba(40,40,40,.13) 98.5%,rgba(20,20,20,.26) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.015),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 85%,rgba(0,0,0,.035))}
+
+/* the drawing: printed into the paper, running across the fold */
+.ar-art{position:absolute;left:50%;top:50%;height:94%;width:auto;aspect-ratio:890/1266;transform:translate(-50%,-50%);z-index:2;mix-blend-mode:multiply;opacity:.92;
+  filter:contrast(.96);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 92%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 92%,transparent);mask-composite:intersect}
+.ar-folio{position:absolute;bottom:3.2%;z-index:4;font:400 .62cqw/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6d6d6b}
+.ar-folio.l{left:7%}.ar-folio.n{left:56%;letter-spacing:0}
+.ar-staple{position:absolute;left:50%;width:clamp(3px,.26vw,5px);height:7.5%;transform:translateX(-50%);z-index:6;border-radius:2px;
+  background:linear-gradient(90deg,#8d8f91 0%,#e9eaeb 38%,#ffffff 50%,#b9bbbd 66%,#7b7d80 100%);
+  box-shadow:0 1px 1px rgba(0,0,0,.35),1px 2px 3px rgba(0,0,0,.18)}
+.ar-staple::before,.ar-staple::after{content:"";position:absolute;left:50%;width:220%;height:3px;transform:translateX(-50%);border-radius:2px;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent)}
+.ar-staple::before{top:-2px}.ar-staple::after{bottom:-2px}
+
+.ar-splash{position:absolute;z-index:0;height:auto;pointer-events:none;opacity:0;transition:opacity 1.6s var(--ease) .5s}
+.ar.in .ar-splash{opacity:.88}
+.ar-splash.a{left:0;bottom:0;height:min(78svh,760px);width:auto}
+.ar-splash.b{right:0;top:clamp(70px,9svh,100px);height:min(40svh,400px);width:auto}
+@media (max-width:900px){.ar-splash.a{height:46svh}.ar-splash.b{height:26svh;top:60px}.ar.in .ar-splash{opacity:.6}}
+/* light graphite smudges */
+.ar-smudge{position:absolute;z-index:1;height:auto;pointer-events:none;mix-blend-mode:multiply;opacity:.85}
+
+/* notes column */
+.ar-notes{position:absolute;left:47%;top:43%;width:44%;z-index:4;text-align:center}
+.ar-h{margin:0;font-family:'Oswald',var(--sans);font-weight:500;font-size:1.3cqw;letter-spacing:.06em;text-transform:uppercase;color:#141414;line-height:1.1}
+.ar-by{margin:1.3cqw 0 0;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:1.1cqw;letter-spacing:.02em;color:#2a2a29}
+.ar-sub{margin:6px 0 0;font-family:var(--sans);font-weight:300;font-size:.8cqw;letter-spacing:.32em;text-transform:uppercase;color:#5b5b59;line-height:1}
+.ar-text{margin:1.2cqw 0 0;font-family:'EB Garamond',Georgia,serif;font-weight:400;font-size:1.06cqw;line-height:1.58;color:#2a2a29;text-align:justify;text-align-last:center;hyphens:auto;-webkit-hyphens:auto;word-spacing:-.02em}
+.ar-close{position:absolute;left:11%;top:80%;white-space:nowrap;z-index:4;margin:0;font-family:'Mrs Saint Delafield',cursive;font-size:2.05cqw;line-height:1.1;color:#7c7c7a;transform:rotate(-6deg);transform-origin:left;opacity:.9}
+.ar-close span{display:block;margin-left:22%}
+
+.ar .rv{opacity:0;transition:opacity 1.1s var(--ease);transition-delay:var(--dl,0s)}
+.ar.in .rv{opacity:1}
+@media (prefers-reduced-motion:reduce){.ar-book,.ar .rv{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .ar{align-items:flex-start}
+  .ar-book{width:100%;aspect-ratio:auto;grid-template-columns:1fr}
+  .ar-book::after{display:none}
+  .ar-page.l{aspect-ratio:.78;clip-path:none}
+  .ar-page.r{clip-path:none;padding:40px 28px 90px}
+  .ar-page.l::after{background:linear-gradient(180deg,rgba(0,0,0,0) 90%,rgba(30,30,30,.14) 100%)}
+  .ar-page.r::after{background:linear-gradient(0deg,rgba(0,0,0,0) 92%,rgba(30,30,30,.12) 100%)}
+  .ar-art{left:50%;top:50%;height:94%;transform:translate(-50%,-50%)}
+  .ar-notes{position:relative;left:auto;right:auto;top:auto;width:auto;max-width:440px;margin:0 auto}
+  .ar-h{font-size:15px}.ar-sub{font-size:10px}.ar-by{font-size:16px;margin-top:16px}.ar-text{font-size:16px;line-height:1.65}
+  .ar-close{position:relative;left:auto;top:auto;margin:30px 0 0 6%;font-size:28px}
+  .ar-folio{bottom:16px}.ar-folio.n{left:auto;right:7%}
+  .ar-staple,.ar-smudge{display:none}
+}
